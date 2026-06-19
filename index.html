@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Off-Court Clutch — Drop Culture, Street Heat.</title>
+<meta name="description" content="Off-Court Clutch — Premium streetwear jerseys, hoodies & F1 paddock fits. Cricket, Football, NBA & more. Up to 70% OFF." />
+
+<!-- Tailwind via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts: Bebas Neue (display), Manrope (body), JetBrains Mono (price) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:   '#0A0A0A',
+          bone:  '#F5F4EF',
+          ash:   '#1A1A1A',
+          smoke: '#262626',
+          fog:   '#8A8A8A',
+          clutch:'#E10600',
+          clutchDark:'#B30500'
+        },
+        fontFamily: {
+          display: ['"Bebas Neue"', 'system-ui'],
+          black:   ['"Archivo Black"', 'system-ui'],
+          body:    ['Manrope', 'system-ui'],
+          mono:    ['"JetBrains Mono"', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', system-ui, sans-serif; background:#0A0A0A; color:#F5F4EF; -webkit-font-smoothing:antialiased; }
+  ::selection { background:#E10600; color:#fff; }
+
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.06;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  @keyframes marquee { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+  .marquee-track { animation: marquee 28s linear infinite; }
+
+  .stripes { background-image: repeating-linear-gradient(135deg, rgba(225,6,0,.12) 0 8px, transparent 8px 22px); }
+
+  .card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .card:hover { transform: translateY(-4px); border-color:#E10600; }
+  .card:hover .card-img { transform: scale(1.04); }
+  .card-img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+
+  .badge-tag { font-family:'Archivo Black', sans-serif; letter-spacing:.04em; }
+
+  .toast { transform: translateY(120%); opacity:0; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
+  .toast.show { transform: translateY(0); opacity:1; }
+
+  @keyframes bump { 0%{transform:scale(1)} 40%{transform:scale(1.35)} 100%{transform:scale(1)} }
+  .bump { animation: bump .4s ease; }
+
+  .sticker { font-family:'Archivo Black', sans-serif; color:transparent; -webkit-text-stroke:1px #E10600; }
+
+  .f1-card {
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgba(225,6,0,.18) 0%, transparent 55%),
+      radial-gradient(120% 80% at 100% 100%, rgba(255,255,255,.06) 0%, transparent 55%),
+      linear-gradient(180deg, #111 0%, #0A0A0A 100%);
+    border:1px solid rgba(225,6,0,.35);
+    box-shadow: 0 30px 60px -30px rgba(225,6,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+
+  .btn-primary { position:relative; overflow:hidden; }
+  .btn-primary::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); transform:translateX(-100%); transition:transform .6s ease; }
+  .btn-primary:hover::after { transform: translateX(100%); }
+
+  .reveal { opacity:0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform: translateY(0); }
+
+  .menu-open { transform: translateY(0) !important; opacity:1 !important; pointer-events:auto !important; }
+
+  .drawer { transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .drawer.open { transform: translateX(0); }
+  .scrim { opacity:0; pointer-events:none; transition: opacity .3s ease; }
+  .scrim.open { opacity:1; pointer-events:auto; }
+
+  .pill { border-radius:999px; padding:.35rem .8rem; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+</style>
+</head>
+
+<body class="bg-ink text-bone font-body">
+
+<!-- ANNOUNCEMENT MARQUEE -->
+<div class="bg-clutch text-white overflow-hidden whitespace-nowrap text-xs sm:text-sm py-2 border-b border-black/30">
+  <div class="marquee-track inline-flex gap-12 will-change-transform">
+    <span class="px-6 font-mono">🔥 NEW DROP — TEAM INDIA 2011 RETRO LEGACY  •</span>
+    <span class="px-6 font-mono">FREE SHIPPING OVER ₹999  •</span>
+    <span class="px-6 font-mono">UP TO 70% OFF SITEWIDE  •</span>
+    <span class="px-6 font-mono">COD AVAILABLE PAN-INDIA  •</span>
+    <span class="px-6 font-mono">🔥 NEW DROP — TEAM INDIA 2011 RETRO LEGACY  •</span>
+    <span class="px-6 font-mono">FREE SHIPPING OVER ₹999  •</span>
+    <span class="px-6 font-mono">UP TO 70% OFF SITEWIDE  •</span>
+    <span class="px-6 font-mono">COD AVAILABLE PAN-INDIA  •</span>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<header class="sticky top-0 z-40 backdrop-blur-md bg-ink/80 border-b border-white/5">
+  <div class="max-w-[1400px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 group">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-clutch group-hover:scale-125 transition"></span>
+      <span class="font-black tracking-tight text-lg">OFF-COURT <span class="text-clutch">CLUTCH</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider">
+      <a href="#cricket"  class="hover:text-clutch transition">Cricket</a>
+      <a href="#football" class="hover:text-clutch transition">Football</a>
+      <a href="#nba"      class="hover:text-clutch transition">NBA</a>
+      <a href="#f1"       class="hover:text-clutch transition">F1 Premium</a>
+      <a href="#vault"    class="hover:text-clutch transition">Hype Vault</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-widest text-fog hover:text-bone transition">
+        <i data-lucide="search" class="w-4 h-4"></i><span class="hidden lg:inline">Search</span>
+      </button>
+      <button id="cartBtn" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-clutch hover:bg-clutch/10 transition">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span class="text-xs font-bold uppercase tracking-wider">Cart</span>
+        <span id="cartCount" class="ml-1 bg-clutch text-white text-[10px] font-black rounded-full min-w-[20px] h-5 px-1.5 inline-flex items-center justify-center">0</span>
+      </button>
+      <button id="menuBtn" class="md:hidden p-2 rounded-md border border-white/10" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="md:hidden border-t border-white/5 bg-ink/95 -translate-y-2 opacity-0 pointer-events-none transition">
+    <div class="px-5 py-4 grid gap-3 text-sm font-semibold uppercase tracking-wider">
+      <a href="#cricket"  class="py-2 border-b border-white/5">Cricket</a>
+      <a href="#football" class="py-2 border-b border-white/5">Football</a>
+      <a href="#nba"      class="py-2 border-b border-white/5">NBA</a>
+      <a href="#f1"       class="py-2 border-b border-white/5">F1 Premium</a>
+      <a href="#vault"    class="py-2">Hype Vault</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden grain">
+  <div class="absolute inset-0 stripes opacity-60"></div>
+  <div class="absolute -top-20 -right-24 w-[520px] h-[520px] rounded-full bg-clutch/20 blur-3xl"></div>
+  <div class="relative max-w-[1400px] mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-32 grid lg:grid-cols-12 gap-10 items-end">
+    <div class="lg:col-span-8 reveal">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="pill bg-clutch text-white">DROP 07 — LIVE</span>
+        <span class="pill border border-white/15 text-fog">Made for the streets of India</span>
+      </div>
+      <h1 class="font-display text-[18vw] sm:text-[14vw] lg:text-[10.5rem] leading-[0.85] tracking-tight">
+        OFF-COURT.<br><span class="text-clutch">ON-FIRE</span>.
+      </h1>
+      <p class="mt-8 max-w-xl text-base sm:text-lg text-fog">
+        Stadium-grade jerseys, heavyweight hoodies and paddock-cut F1 fits — engineered for the streets, priced for the culture. <span class="text-bone font-semibold">Up to 70% OFF</span> the entire roster.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#cricket" class="btn-primary inline-flex items-center gap-2 bg-clutch hover:bg-clutchDark text-white font-bold uppercase tracking-widest text-sm px-7 py-4 rounded-full">
+          Shop the Drop <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#vault" class="inline-flex items-center gap-2 border border-white/20 hover:border-white text-bone font-bold uppercase tracking-widest text-sm px-7 py-4 rounded-full transition">Enter The Vault</a>
+      </div>
+    </div>
+    <div class="lg:col-span-4 reveal">
+      <div class="grid grid-cols-3 gap-6 sm:gap-10 border-t border-white/10 pt-8">
+        <div><div class="font-display text-5xl text-clutch leading-none">70%</div><div class="text-xs uppercase tracking-widest text-fog mt-2">Max Off</div></div>
+        <div><div class="font-display text-5xl leading-none">48h</div><div class="text-xs uppercase tracking-widest text-fog mt-2">Metro Ship</div></div>
+        <div><div class="font-display text-5xl leading-none">100K+</div><div class="text-xs uppercase tracking-widest text-fog mt-2">In The Gang</div></div>
+      </div>
+      <div class="mt-10 p-5 rounded-2xl border border-white/10 bg-white/[.02]">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-2 h-2 rounded-full bg-clutch animate-pulse"></span>
+          <span class="text-xs uppercase tracking-widest text-fog font-bold">Trending Right Now</span>
+        </div>
+        <p class="text-sm">Team India <span class="font-bold">2011 Retro Legacy</span> just dropped — only a few left at <span class="font-mono text-clutch font-bold">₹749</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY MARQUEE -->
+<div class="border-y border-white/10 bg-ink overflow-hidden">
+  <div class="marquee-track inline-flex gap-16 py-5 will-change-transform whitespace-nowrap">
+    <span class="font-display text-4xl px-8">CRICKET</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">FOOTBALL</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">NBA</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">F1</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">HOODIES</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">CRICKET</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">FOOTBALL</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">NBA</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">F1</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+    <span class="font-display text-4xl px-8">HOODIES</span><span class="font-display text-4xl px-8 text-clutch">×</span>
+  </div>
+</div>
+
+<!-- PRODUCT SECTIONS -->
+<main id="grid" class="max-w-[1400px] mx-auto px-5 sm:px-8">
+
+  <section id="cricket" class="pt-24 pb-16 reveal">
+    <div class="flex items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex items-center gap-4 mb-2"><span class="sticker text-7xl sm:text-8xl leading-none">01</span><span class="pill bg-white/5 border border-white/10 text-fog">Religion of India</span></div>
+        <h2 class="font-display text-5xl sm:text-7xl tracking-tight">CRICKET <span class="text-clutch">.</span></h2>
+        <p class="text-fog mt-2 max-w-md">Team India current kits, 2011 retro legacy heat & IPL franchise giants — built for the gully and the gallery.</p>
+      </div>
+    </div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mb-5">Team India Exclusives</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="cricketIndia"></div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mt-14 mb-5">Franchise Giants — IPL</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="cricketIpl"></div>
+  </section>
+
+  <section id="football" class="pt-24 pb-16 reveal">
+    <div class="flex items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex items-center gap-4 mb-2"><span class="sticker text-7xl sm:text-8xl leading-none">02</span><span class="pill bg-white/5 border border-white/10 text-fog">The Beautiful Game</span></div>
+        <h2 class="font-display text-5xl sm:text-7xl tracking-tight">FOOTBALL <span class="text-clutch">.</span></h2>
+        <p class="text-fog mt-2 max-w-md">European club royalty & international icons — fits worthy of a Champions League night.</p>
+      </div>
+    </div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mb-5">European Club Giants</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="footballClubs"></div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mt-14 mb-5">International Icons</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="footballIntl"></div>
+  </section>
+
+  <section id="nba" class="pt-24 pb-16 reveal">
+    <div class="flex items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex items-center gap-4 mb-2"><span class="sticker text-7xl sm:text-8xl leading-none">03</span><span class="pill bg-white/5 border border-white/10 text-fog">Streetwear Staples</span></div>
+        <h2 class="font-display text-5xl sm:text-7xl tracking-tight">NBA <span class="text-clutch">.</span></h2>
+        <p class="text-fog mt-2 max-w-md">From hardwood to high-street — City Editions & Retro Legends that hit different.</p>
+      </div>
+    </div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mb-5">City Editions</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="nbaCity"></div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mt-14 mb-5">Retro Legends</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="nbaRetro"></div>
+  </section>
+
+  <section id="f1" class="pt-24 pb-16 reveal">
+    <div class="flex items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex items-center gap-4 mb-2"><span class="sticker text-7xl sm:text-8xl leading-none">04</span><span class="pill bg-clutch text-white">Paddock Tier</span></div>
+        <h2 class="font-display text-5xl sm:text-7xl tracking-tight">F1 <span class="text-clutch">PREMIUM.</span></h2>
+        <p class="text-fog mt-2 max-w-xl">Official-cut paddock apparel. Heavyweight construction, sponsor-grade detailing — for those who watch lights-out at 1AM.</p>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5 sm:gap-7" data-grid="f1" data-premium="true"></div>
+  </section>
+
+  <section id="vault" class="pt-24 pb-24 reveal">
+    <div class="flex items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex items-center gap-4 mb-2"><span class="sticker text-7xl sm:text-8xl leading-none">05</span><span class="pill bg-white/5 border border-white/10 text-fog">Special Collections</span></div>
+        <h2 class="font-display text-5xl sm:text-7xl tracking-tight">THE HYPE VAULT <span class="text-clutch">.</span></h2>
+        <p class="text-fog mt-2 max-w-md">Cropped fits for the girls, mini-me kits for the kids, blackout hoodies for the cold ones.</p>
+      </div>
+    </div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mb-5">Women's Edit</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="vaultWomen"></div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mt-14 mb-5">Kids Full Kits</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="vaultKids"></div>
+    <h3 class="font-black uppercase text-xs tracking-[.25em] text-clutch mt-14 mb-5">Hard Hoodies</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" data-grid="vaultHoodies"></div>
+  </section>
+</main>
+
+<!-- VALUE STRIPE -->
+<section class="border-y border-white/10 bg-gradient-to-b from-ash to-ink">
+  <div class="max-w-[1400px] mx-auto px-5 sm:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="flex items-start gap-4"><div class="w-11 h-11 rounded-full bg-clutch/15 text-clutch grid place-items-center"><i data-lucide="truck" class="w-5 h-5"></i></div><div><div class="font-black uppercase text-sm">48h Metro Ship</div><div class="text-fog text-sm">Free over ₹999</div></div></div>
+    <div class="flex items-start gap-4"><div class="w-11 h-11 rounded-full bg-clutch/15 text-clutch grid place-items-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div><div><div class="font-black uppercase text-sm">Authentic Fits</div><div class="text-fog text-sm">QC'd before drop</div></div></div>
+    <div class="flex items-start gap-4"><div class="w-11 h-11 rounded-full bg-clutch/15 text-clutch grid place-items-center"><i data-lucide="refresh-ccw" class="w-5 h-5"></i></div><div><div class="font-black uppercase text-sm">7-Day Returns</div><div class="text-fog text-sm">No-questions-asked</div></div></div>
+    <div class="flex items-start gap-4"><div class="w-11 h-11 rounded-full bg-clutch/15 text-clutch grid place-items-center"><i data-lucide="banknote" class="w-5 h-5"></i></div><div><div class="font-black uppercase text-sm">COD Pan-India</div><div class="text-fog text-sm">All pincodes</div></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ink">
+  <div class="max-w-[1400px] mx-auto px-5 sm:px-8 py-16 grid md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <div class="font-black text-2xl">OFF-COURT <span class="text-clutch">CLUTCH</span></div>
+      <p class="mt-4 text-fog max-w-md">Stadium energy. Street silhouettes. Made in India, worn on the world.</p>
+      <form class="mt-6 flex gap-2 max-w-md" onsubmit="event.preventDefault(); showToast('You\'re on the list. Drop incoming.');">
+        <input type="email" required placeholder="your@email.com" class="flex-1 bg-white/5 border border-white/10 rounded-full px-5 py-3 text-sm focus:outline-none focus:border-clutch">
+        <button class="btn-primary bg-clutch hover:bg-clutchDark text-white font-bold uppercase tracking-widest text-xs px-5 py-3 rounded-full">Notify Me</button>
+      </form>
+    </div>
+    <div><div class="font-black uppercase text-xs tracking-[.2em] mb-4 text-fog">Shop</div><ul class="space-y-2 text-sm"><li><a href="#cricket" class="hover:text-clutch">Cricket</a></li><li><a href="#football" class="hover:text-clutch">Football</a></li><li><a href="#nba" class="hover:text-clutch">NBA</a></li><li><a href="#f1" class="hover:text-clutch">F1 Premium</a></li><li><a href="#vault" class="hover:text-clutch">Hype Vault</a></li></ul></div>
+    <div><div class="font-black uppercase text-xs tracking-[.2em] mb-4 text-fog">The Gang</div><ul class="space-y-2 text-sm"><li><a href="#" class="hover:text-clutch">Instagram</a></li><li><a href="#" class="hover:text-clutch">YouTube</a></li><li><a href="#" class="hover:text-clutch">WhatsApp Drops</a></li><li><a href="#" class="hover:text-clutch">Affiliate Program</a></li></ul></div>
+  </div>
+  <div class="border-t border-white/5"><div class="max-w-[1400px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-fog"><span>© 2026 Off-Court Clutch. Built for the culture.</span><span class="font-mono">MADE IN INDIA · SHIPPED WORLDWIDE</span></div></div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" class="toast fixed bottom-6 right-6 z-[60] max-w-sm bg-ink border border-clutch/40 shadow-2xl rounded-2xl p-4 flex items-center gap-3">
+  <div class="w-10 h-10 rounded-full bg-clutch grid place-items-center shrink-0"><i data-lucide="check" class="w-5 h-5 text-white"></i></div>
+  <div class="text-sm"><div class="font-black uppercase tracking-wider text-xs text-clutch">In the bag</div><div id="toastMsg" class="text-bone"></div></div>
+</div>
+
+<!-- CART DRAWER -->
+<div id="scrim" class="scrim fixed inset-0 z-40 bg-black/70 backdrop-blur-sm"></div>
+<aside id="drawer" class="drawer fixed top-0 right-0 z-50 h-full w-full sm:w-[420px] bg-ash border-l border-white/10 flex flex-col">
+  <div class="flex items-center justify-between p-5 border-b border-white/10">
+    <div><div class="font-display text-3xl leading-none">YOUR BAG</div><div class="text-xs uppercase tracking-widest text-fog mt-1"><span id="drawerCount">0</span> items</div></div>
+    <button id="closeDrawer" class="p-2 rounded-full border border-white/10 hover:border-clutch"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+  <div class="p-5 border-t border-white/10 space-y-4">
+    <div class="flex items-center justify-between"><span class="uppercase text-xs tracking-widest text-fog">Subtotal</span><span id="cartSubtotal" class="font-mono font-bold text-lg">₹0</span></div>
+    <button class="btn-primary w-full bg-clutch hover:bg-clutchDark text-white font-black uppercase tracking-widest text-sm py-4 rounded-full" onclick="showToast('Checkout coming soon — stay tuned.')">Checkout</button>
+    <p class="text-[10px] text-fog text-center uppercase tracking-widest">Free shipping unlocked above ₹999</p>
+  </div>
+</aside>
+
+<script>
+const products = {
+  cricketIndia: [
+    { id:'ci-01', name:'Team India T20 Home 2024', mrp:1999, price:699,  badge:'65% OFF',  img:'https://placehold.co/800x900/0A2A5E/F7B500?text=TEAM+INDIA%0AT20+24', sub:'Stadium-cut · Quick-dry mesh' },
+    { id:'ci-02', name:'India 2011 Retro Legacy',  mrp:2199, price:749,  badge:'LEGACY',   img:'https://placehold.co/800x900/0a1f4a/ffffff?text=INDIA+2011%0ARETRO',     sub:'Limited reprint · #DhoniFinish' },
+    { id:'ci-03', name:'India Away Practice Kit',  mrp:1499, price:549,  badge:'NEW',      img:'https://placehold.co/800x900/12305a/FFC533?text=INDIA%0AAWAY',         sub:'Lightweight · Pre-match drop' }
+  ],
+  cricketIpl: [
+    { id:'ip-01', name:'CSK Home Jersey 2024',     mrp:1499, price:499,  badge:'67% OFF',  img:'https://placehold.co/800x900/F2A900/0a0a0a?text=CSK%0AWHISTLE+PODU',   sub:'Yellow army · Whistle podu' },
+    { id:'ip-02', name:'RCB Bold Red Jersey',      mrp:1499, price:549,  badge:'63% OFF',  img:'https://placehold.co/800x900/E50914/ffffff?text=RCB%0APLAY+BOLD',     sub:'Ee saala cup namde' },
+    { id:'ip-03', name:'Mumbai Indians Home',      mrp:1499, price:599,  badge:'AUTHENTIC',img:'https://placehold.co/800x900/004B8D/F4C242?text=MI%0ADUNIYA+HILA',    sub:'Paltan worldwide' }
+  ],
+  footballClubs: [
+    { id:'fc-01', name:'Real Madrid Home 24/25',   mrp:2199, price:749,  badge:'66% OFF',  img:'https://placehold.co/800x900/F5F4EF/0A0A0A?text=REAL+MADRID%0AHALA+MADRID', sub:'Los Blancos · UCL energy' },
+    { id:'fc-02', name:'Manchester United Home',   mrp:1999, price:699,  badge:'AUTHENTIC',img:'https://placehold.co/800x900/DA291C/FBE122?text=MAN+UNITED%0AGGMU',     sub:'Old Trafford classic' },
+    { id:'fc-03', name:'Arsenal Home 24/25',       mrp:1999, price:699,  badge:'60% OFF',  img:'https://placehold.co/800x900/EF0107/ffffff?text=ARSENAL%0ANORTH+LDN',   sub:'COYG · North London' }
+  ],
+  footballIntl: [
+    { id:'fi-01', name:'Argentina #10 Messi',      mrp:2199, price:749,  badge:'GOAT',     img:'https://placehold.co/800x900/75AADB/0A0A0A?text=ARG+10%0AMESSI',        sub:'Albiceleste · 3-star kit' },
+    { id:'fi-02', name:'Portugal #7 Ronaldo',      mrp:2199, price:749,  badge:'CR7',      img:'https://placehold.co/800x900/8B0000/00A859?text=POR+7%0ARONALDO',       sub:'Suuiii · Selecção' }
+  ],
+  nbaCity: [
+    { id:'nc-01', name:'LA Lakers City Edition',   mrp:1999, price:699,  badge:'60% OFF',  img:'https://placehold.co/800x900/552583/FDB927?text=LAKERS%0ACITY+ED',      sub:'Showtime · 24 / 8' },
+    { id:'nc-02', name:'Golden State Warriors',    mrp:1999, price:699,  badge:'AUTHENTIC',img:'https://placehold.co/800x900/1D428A/FFC72C?text=WARRIORS%0ADUB+NATION',sub:'Splash brothers · Dub' }
+  ],
+  nbaRetro: [
+    { id:'nr-01', name:"Chicago Bulls '98 Retro",  mrp:2199, price:749,  badge:'LEGACY',   img:'https://placehold.co/800x900/CE1141/0A0A0A?text=BULLS+23%0AJORDAN+98', sub:'MJ era · Threepeat' }
+  ],
+  f1: [
+    { id:'f1-01', name:'Red Bull Racing Team Polo',mrp:3499, price:1499, badge:'PREMIUM',  img:'https://placehold.co/900x900/1E2D5C/FF1801?text=RED+BULL%0ARACING',     sub:'Honda RBPT · Paddock-cut' },
+    { id:'f1-02', name:'Mercedes Paddock Jacket',  mrp:3499, price:1599, badge:'PADDOCK',  img:'https://placehold.co/900x900/00D2BE/0A0A0A?text=MERCEDES%0AAMG+PETRONAS',sub:'Heavyweight shell · 2026 cut' }
+  ],
+  vaultWomen: [
+    { id:'vw-01', name:"Arsenal Women's Cropped",  mrp:1999, price:699,  badge:"WOMEN'S",  img:'https://placehold.co/800x900/EF0107/F5F4EF?text=ARSENAL%0AWOMEN+CROP', sub:'Cropped fit · Drop-cut hem' },
+    { id:'vw-02', name:"Lakers Cropped Tank",      mrp:1499, price:599,  badge:"NEW",      img:'https://placehold.co/800x900/552583/FDB927?text=LAKERS%0ACROP+TANK',   sub:'Curve-fit · Court-to-cafe' }
+  ],
+  vaultKids: [
+    { id:'vk-01', name:'Inter Miami Kids Full Kit (6-12)', mrp:1299, price:499, badge:'KIDS', img:'https://placehold.co/800x900/F7B5CD/0A0A0A?text=INTER+MIAMI%0AKIDS+KIT', sub:'Top + Shorts · Messi vibes' },
+    { id:'vk-02', name:'India Mini Fan Kit (6-12)',        mrp:1299, price:499, badge:'KIDS', img:'https://placehold.co/800x900/0A2A5E/F7B500?text=INDIA+MINI%0AKIDS+KIT',  sub:'Top + Shorts · Stadium ready' }
+  ],
+  vaultHoodies: [
+    { id:'vh-01', name:'Blackout Heavy Hoodie 480gsm', mrp:2499, price:999, badge:'HEAVYWEIGHT', img:'https://placehold.co/800x900/0A0A0A/F5F4EF?text=BLACKOUT%0AHOODIE+480g', sub:'Stealth · Brushed fleece' },
+    { id:'vh-02', name:'Stealth Red Hoodie',           mrp:2499, price:899, badge:'DROP',        img:'https://placehold.co/800x900/1A1A1A/E10600?text=STEALTH%0ARED+CLUTCH',  sub:'Tonal embro · Heavyweight' },
+    { id:'vh-03', name:'Off-Court Smoke Hoodie',       mrp:2499, price:899, badge:'NEW',         img:'https://placehold.co/800x900/2A2A2A/F5F4EF?text=OFF-COURT%0ASMOKE',     sub:'Acid wash · Boxy fit' }
+  ]
+};
+
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+const discountPct = (m,p) => Math.round(((m-p)/m)*100);
+
+function badgeClasses(b){
+  const k = b.toUpperCase();
+  if (k.includes('PREMIUM') || k.includes('PADDOCK')) return 'bg-bone text-ink';
+  if (k.includes('LEGACY')) return 'bg-clutch text-white';
+  if (k.includes('AUTHENTIC')) return 'bg-white/10 text-bone border border-white/20 backdrop-blur';
+  if (k.includes('WOMEN')) return 'bg-pink-500 text-white';
+  if (k.includes('KIDS')) return 'bg-yellow-400 text-ink';
+  if (k.includes('HEAVYWEIGHT')) return 'bg-ink text-bone border border-white/30';
+  if (k.includes('GOAT') || k.includes('CR7')) return 'bg-clutch text-white';
+  if (k.includes('DROP') || k.includes('NEW')) return 'bg-bone text-ink';
+  return 'bg-clutch text-white';
+}
+
+function productCard(p, premium=false){
+  const off = discountPct(p.mrp, p.price);
+  return `
+    <article class="card group relative border border-white/10 ${premium ? 'f1-card' : 'bg-white/[.025]'} rounded-2xl overflow-hidden flex flex-col">
+      <div class="relative aspect-[4/5] overflow-hidden bg-black/50">
+        <img src="${p.img}" alt="${p.name}" class="card-img w-full h-full object-cover" loading="lazy" />
+        <span class="absolute top-3 left-3 badge-tag pill ${badgeClasses(p.badge)}">${p.badge}</span>
+        <span class="absolute top-3 right-3 pill bg-ink/80 text-bone border border-white/10 font-mono">-${off}%</span>
+        <button class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-ink/70 backdrop-blur border border-white/10 grid place-items-center hover:border-clutch hover:text-clutch transition"><i data-lucide="heart" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 flex flex-col gap-3 flex-1">
+        <div class="flex-1">
+          <h4 class="font-black uppercase tracking-tight text-base leading-tight">${p.name}</h4>
+          <p class="text-fog text-xs mt-1">${p.sub}</p>
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xl font-bold text-bone">${fmt(p.price)}</span>
+              <span class="text-fog text-sm line-through font-mono">${fmt(p.mrp)}</span>
+            </div>
+            <div class="text-clutch text-[11px] font-black uppercase tracking-widest mt-0.5">You save ${fmt(p.mrp - p.price)}</div>
+          </div>
+          <button class="btn-primary shrink-0 inline-flex items-center gap-2 ${premium ? 'bg-bone text-ink hover:bg-white' : 'bg-clutch hover:bg-clutchDark text-white'} font-black uppercase text-[11px] tracking-widest px-4 py-2.5 rounded-full" onclick='addToCart(${JSON.stringify(p)})'>
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+          </button>
+        </div>
+      </div>
+    </article>`;
+}
+
+let cart = [];
+
+function updateCartUI(){
+  const count = cart.reduce((a,c)=>a+c.qty,0);
+  const subtotal = cart.reduce((a,c)=>a+c.qty*c.price,0);
+  const badge = document.getElementById('cartCount');
+  badge.textContent = count;
+  badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+  document.getElementById('drawerCount').textContent = count;
+  document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+  const items = document.getElementById('cartItems');
+  if (!cart.length){
+    items.innerHTML = `<div class="h-full grid place-items-center text-center py-16"><div><div class="mx-auto w-14 h-14 rounded-full border border-white/10 grid place-items-center mb-4"><i data-lucide="shopping-bag" class="w-6 h-6 text-fog"></i></div><div class="font-black uppercase tracking-widest text-sm">Bag's empty</div><p class="text-fog text-xs mt-2 max-w-[220px] mx-auto">Slide some heat in. The drop won't wait.</p></div></div>`;
+  } else {
+    items.innerHTML = cart.map(it => `
+      <div class="flex gap-3 p-3 rounded-xl border border-white/10 bg-white/[.02]">
+        <img src="${it.img}" class="w-20 h-24 object-cover rounded-lg" />
+        <div class="flex-1 min-w-0">
+          <div class="font-black uppercase text-sm truncate">${it.name}</div>
+          <div class="text-fog text-xs mt-0.5">${it.sub}</div>
+          <div class="mt-2 flex items-center justify-between">
+            <div class="inline-flex items-center border border-white/10 rounded-full">
+              <button onclick="changeQty('${it.id}', -1)" class="px-2.5 py-1 hover:text-clutch">−</button>
+              <span class="px-2 font-mono text-sm">${it.qty}</span>
+              <button onclick="changeQty('${it.id}', 1)" class="px-2.5 py-1 hover:text-clutch">+</button>
+            </div>
+            <div class="font-mono font-bold">${fmt(it.qty*it.price)}</div>
+          </div>
+        </div>
+        <button onclick="removeItem('${it.id}')" class="self-start p-1 text-fog hover:text-clutch"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>`).join('');
+  }
+  if (window.lucide) lucide.createIcons();
+  try { localStorage.setItem('occ_cart', JSON.stringify(cart)); } catch(e){}
+}
+
+function addToCart(p){
+  const existing = cart.find(c=>c.id===p.id);
+  if (existing) existing.qty += 1; else cart.push({...p, qty:1});
+  updateCartUI();
+  showToast(`Added ${p.name} to cart`);
+}
+function changeQty(id, d){ const it = cart.find(c=>c.id===id); if(!it) return; it.qty+=d; if(it.qty<=0) cart=cart.filter(c=>c.id!==id); updateCartUI(); }
+function removeItem(id){ cart = cart.filter(c=>c.id!==id); updateCartUI(); }
+
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 3000);
+}
+
+const drawer = document.getElementById('drawer');
+const scrim  = document.getElementById('scrim');
+document.getElementById('cartBtn').addEventListener('click', ()=>{ drawer.classList.add('open'); scrim.classList.add('open'); });
+document.getElementById('closeDrawer').addEventListener('click', ()=>{ drawer.classList.remove('open'); scrim.classList.remove('open'); });
+scrim.addEventListener('click', ()=>{ drawer.classList.remove('open'); scrim.classList.remove('open'); });
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', ()=> mobileMenu.classList.toggle('menu-open'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> mobileMenu.classList.remove('menu-open')));
+
+const io = new IntersectionObserver((entries)=>{ entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('[data-grid]').forEach(el => {
+    const key = el.getAttribute('data-grid');
+    const premium = el.getAttribute('data-premium') === 'true';
+    el.innerHTML = (products[key] || []).map(p => productCard(p, premium)).join('');
+  });
+  try { const s = localStorage.getItem('occ_cart'); if (s) cart = JSON.parse(s) || []; } catch(e){}
+  updateCartUI();
+  if (window.lucide) lucide.createIcons();
+});
+</script>
+</body>
+</html>
